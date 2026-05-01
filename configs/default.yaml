@@ -1,0 +1,37 @@
+# Default training configuration for Interactive Medical Image Segmentation
+
+model:
+  in_channels: 3          # image + positive heatmap + negative heatmap
+  num_classes: 2          # background + foreground
+  base_filters: 64
+  depth: 4
+  use_attention: true
+
+data:
+  image_size: [512, 512]
+  num_positive_clicks: 3
+  num_negative_clicks: 3
+  max_interaction_rounds: 5
+  slice_axis: 0           # 0=axial, 1=coronal, 2=sagittal
+  augment: true
+
+training:
+  epochs: 100
+  batch_size: 4
+  num_workers: 4
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  lr_scheduler: cosine    # cosine | step | plateau
+  warmup_epochs: 5
+  grad_clip: 1.0
+  loss:
+    ce_weight: 0.5
+    dice_weight: 0.5
+  save_dir: checkpoints
+  log_dir: logs
+  val_interval: 1         # validate every N epochs
+
+evaluation:
+  target_iou_thresholds: [0.75, 0.80, 0.85, 0.90]
+  max_clicks: 20
+  interactive_rounds: 10
